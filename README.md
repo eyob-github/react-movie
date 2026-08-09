@@ -6,25 +6,25 @@ Favorites are stored in the browser's `localStorage`, so they remain available e
 
 ## ✨ Features
 
-* 🎥 Browse movies
-* ❤️ Add movies to favorites
-* 💔 Remove movies from favorites
-* 🚫 Prevent duplicate favorites
-* 💾 Persist favorites using `localStorage`
-* 🔍 Check whether a movie is already a favorite
-* 📱 Responsive movie-card layout
-* 🎨 Hover effects and favorite button styling
-* 📭 Empty state when there are no favorite movies
+- 🎥 Browse movies
+- ❤️ Add movies to favorites
+- 💔 Remove movies from favorites
+- 🚫 Prevent duplicate favorites
+- 💾 Persist favorites using `localStorage`
+- 🔍 Check whether a movie is already a favorite
+- 📱 Responsive movie-card layout
+- 🎨 Hover effects and favorite button styling
+- 📭 Empty state when there are no favorite movies
 
 ## 🛠️ Technologies
 
-* **React**
-* **JavaScript**
-* **CSS**
-* **Vite**
-* **React Context API**
-* **localStorage**
-* **TMDB API**
+- **React**
+- **JavaScript**
+- **CSS**
+- **Vite**
+- **React Context API**
+- **localStorage**
+- **TMDB API**
 
 ## 📁 Project Structure
 
@@ -32,16 +32,22 @@ Favorites are stored in the browser's `localStorage`, so they remain available e
 src/
 ├── components/
 │   └── MovieCard.jsx
+|   └── NavBar.jsx
 │
 ├── contexts/
 │   └── MovieContext.jsx
 │
 ├── pages/
-│   └── Favorites.jsx
+│   └── Home.jsx
+|   └── Favorites.jsx
 │
 ├── css/
-│   ├── Favorites.css
-│   └── MovieCard.css
+│   ├── App.css
+│   └── Favorites.css
+│   ├── Home.css
+│   └── index.css
+│   ├── MovieCard.css
+│   └── NavBar.css
 │
 ├── App.jsx
 └── main.jsx
@@ -54,10 +60,10 @@ The application uses React Context to manage the user's favorite movies.
 The `MovieContext` provides:
 
 ```js
-favorites
-addToFavorites()
-removeFromFavorites()
-isFavorite()
+favorites;
+addToFavorites();
+removeFromFavorites();
+isFavorite();
 ```
 
 ### Add a Favorite
@@ -91,10 +97,7 @@ isFavorite(movie.id);
 Favorites are saved to the browser's local storage:
 
 ```js
-localStorage.setItem(
-  "favorites",
-  JSON.stringify(favorites)
-);
+localStorage.setItem("favorites", JSON.stringify(favorites));
 ```
 
 When the application starts, previously saved favorites are loaded:
@@ -161,34 +164,34 @@ https://image.tmdb.org/t/p/w500/
 
 This project helped me practice several React concepts:
 
-* React components
-* Props
-* `useState`
-* `useEffect`
-* React Context API
-* Custom hooks
-* Conditional rendering
-* Array methods such as `map`, `filter`, and `some`
-* Event handling
-* Working with APIs
-* Browser `localStorage`
-* Managing shared application state
-* Responsive CSS
+- React components
+- Props
+- `useState`
+- `useEffect`
+- React Context API
+- Custom hooks
+- Conditional rendering
+- Array methods such as `map`, `filter`, and `some`
+- Event handling
+- Working with APIs
+- Browser `localStorage`
+- Managing shared application state
+- Responsive CSS
 
 ## 🔮 Future Improvements
 
 Some features I'd like to add in the future:
 
-* 🔍 Search favorites
-* 🔢 Display the total number of favorites
-* ↕️ Sort favorites by title, release date, or rating
-* 📄 Movie details page
-* ⭐ Movie ratings
-* 🎭 Filter movies by genre
-* ⏳ Loading states
-* ⚠️ Error handling
-* 📱 Further mobile improvements
-* 🌙 Dark/light theme support
+- 🔍 Search favorites
+- 🔢 Display the total number of favorites
+- ↕️ Sort favorites by title, release date, or rating
+- 📄 Movie details page
+- ⭐ Movie ratings
+- 🎭 Filter movies by genre
+- ⏳ Loading states
+- ⚠️ Error handling
+- 📱 Further mobile improvements
+- 🌙 Dark/light theme support
 
 ## 📸 Screenshots
 
@@ -209,4 +212,5 @@ Movie data and images are provided by TMDB.
 This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 ```
+
 ```
