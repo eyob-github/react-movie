@@ -1,23 +1,48 @@
 import React from "react";
-import { GoHeartFill } from "react-icons/go";
-import '../css/MovieCard.css'
+import "../css/MovieCard.css";
+import { useMovieContext } from "../contexts/MovieContext";
 
-function MovieCard({movie}) {
-    function onFavoriteClick() {
-      alert('clicked')
+function MovieCard({ movie }) {
+  const { addToFavorites, removeFromFavorites, isFavorite } = useMovieContext();
+
+  // isFavorite expects the movie ID
+  const favorite = isFavorite(movie.id);
+
+  function onFavoriteClick(e) {
+    e.preventDefault();
+
+    if (favorite) {
+      removeFromFavorites(movie.id);
+    } else {
+      addToFavorites(movie);
+    }
   }
+
   return (
     <div className="movie-card">
       <div className="movie-poster">
-        <img src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`} alt={movie.title} />
-        <div className="movie-overlay">
-          <button type="button" class="favorite-btn" onClick={onFavoriteClick}>
-            <GoHeartFill />
-          </button>
-        </div>
+        <img
+          src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
+          alt={movie.title}
+        />
+
+        <button
+          type="button"
+          className={`favorite-btn ${favorite ? "active" : ""}`}
+          onClick={onFavoriteClick}
+          aria-label={
+            favorite
+              ? `Remove ${movie.title} from favorites`
+              : `Add ${movie.title} to favorites`
+          }
+        >
+          {favorite ? "❤️" : "♡"}
+        </button>
       </div>
+
       <div className="movie-info">
         <h3>{movie.title}</h3>
+
         <p>{movie.release_date?.split("-")[0]}</p>
       </div>
     </div>
